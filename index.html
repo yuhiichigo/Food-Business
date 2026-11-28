@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hapag Lokal | Lutong Bahay. Lasang Pinoy.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #fffaf3;
+    --light: #f7efe4;
+    --brown: #38251c;
+    --muted: #917d6c;
+    --orange: #a94f2e;
+    --yellow: #e9bd68;
+    --line: #e8ded2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 7%;
+    background: var(--cream);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.cart-nav {
+    background: var(--orange);
+    color: white !important;
+    padding: 10px 18px;
+    border-radius: 30px;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    color: var(--brown);
+    font-size: 27px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 610px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: #493226;
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    background: url("./image/adobong%20baby%20with%20rice.jpg") center/cover no-repeat;
+    filter: blur(4px);
+    transform: scale(1.06);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 17, 11, .70);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    padding: 40px 20px;
+    max-width: 750px;
+}
+
+.hero-logo {
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+    margin-bottom: 18px;
+}
+
+.hero-content .small-text {
+    color: var(--yellow);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 7vw, 75px);
+    line-height: 1.12;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 span {
+    color: var(--yellow);
+}
+
+.hero-content p {
+    color: #f2e6d9;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.order-now {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--brown);
+    padding: 15px 34px;
+    border-radius: 40px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    transition: .3s;
+}
+
+.order-now:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* MARQUEE */
+
+.marquee {
+    background: var(--orange);
+    color: white;
+    padding: 15px 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeMove 22s linear infinite;
+}
+
+.marquee-content {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.marquee-content span {
+    padding: 0 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+@keyframes marqueeMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+/* GENERAL SECTIONS */
+
+section.content-section {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading .eyebrow {
+    color: var(--orange);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 43px);
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* MENU */
+
+#menu {
+    background: var(--cream);
+}
+
+.menu-search {
+    display: block;
+    width: min(500px, 100%);
+    margin: 0 auto 25px;
+    padding: 15px 20px;
+    border: 1px solid var(--line);
+    border-radius: 40px;
+    outline: none;
+    background: white;
+}
+
+.menu-search:focus {
+    border-color: var(--orange);
+}
+
+.category-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 45px;
+}
+
+.filter-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--brown);
+    padding: 10px 19px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--orange);
+    color: white;
+    border-color: var(--orange);
+}
+
+.menu-section {
+    margin-bottom: 45px;
+}
+
+.menu-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.menu-section-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.menu-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 55px;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.menu-item-info h3 {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.menu-category {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.best-seller {
+    display: inline-block;
+    color: var(--orange);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.menu-item-action {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.menu-price {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.add-to-cart {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: var(--orange);
+    color: white;
+    font-size: 21px;
+    transition: .2s;
+}
+
+.add-to-cart:hover {
+    background: var(--brown);
+    transform: scale(1.08);
+}
+
+.no-results {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px 0;
+    grid-column: 1 / -1;
+}
+
+/* CART */
+
+#cart {
+    background: var(--light);
+}
+
+.cart-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.cart-items {
+    margin-bottom: 25px;
+}
+
+.empty-cart {
+    padding: 35px 15px;
+    text-align: center;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-item h3 {
+    font-size: 14px;
+}
+
+.cart-item p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity-controls button {
+    width: 27px;
+    height: 27px;
+    border: none;
+    border-radius: 50%;
+    background: var(--orange);
+    color: white;
+}
+
+.remove-item {
+    border: none;
+    background: none;
+    color: #b94c42;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.cart-summary {
+    max-width: 420px;
+    margin-left: auto;
+    padding-top: 20px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 13px 0;
+    font-size: 13px;
+}
+
+.summary-total {
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.primary-button {
+    border: none;
+    background: var(--orange);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: .2s;
+}
+
+.primary-button:hover {
+    background: var(--brown);
+}
+
+.checkout-link {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* CHECKOUT */
+
+#checkout {
+    background: var(--cream);
+}
+
+.form-container {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    outline: none;
+    background: var(--cream);
+    color: var(--brown);
+    font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--orange);
+}
+
+.form-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#addressField {
+    display: none;
+}
+
+.checkout-total {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding: 20px 0;
+    font-weight: 800;
+}
+
+.checkout-submit {
+    width: 100%;
+}
+
+/* RECEIPT */
+
+#receipt {
+    display: none;
+    background: var(--light);
+}
+
+.receipt-container {
+    max-width: 600px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border: 1px dashed var(--orange);
+    border-radius: 12px;
+}
+
+.receipt-container h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.receipt-container p {
+    font-size: 13px;
+    margin: 9px 0;
+}
+
+.receipt-items {
+    margin: 20px 0;
+    padding: 15px 0;
+    border-top: 1px dashed var(--line);
+    border-bottom: 1px dashed var(--line);
+}
+
+.receipt-total {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.receipt-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+/* ABOUT */
+
+#about {
+    background: var(--cream);
+}
+
+.about-container {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-container p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+/* CONTACT */
+
+#contact {
+    background: var(--light);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.contact-card {
+    padding: 25px 15px;
+    text-align: center;
+    border-bottom: 2px solid var(--orange);
+}
+
+.contact-card h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.contact-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--brown);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #d7c5b4;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+
+    .navbar {
+        padding: 13px 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        width: 100%;
+        background: var(--cream);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 5% 20px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 13px 5px;
+    }
+
+    .cart-nav {
+        text-align: center;
+    }
+
+    .menu-list {
+        grid-template-columns: 1fr;
+    }
+
+    section.content-section {
+        padding: 65px 6%;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .hero-content h1 {
+        font-size: 43px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .form-container,
+    .receipt-container {
+        padding: 23px 18px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .cart-item-info {
+        width: 100%;
+    }
+
+    .category-filters {
+        gap: 7px;
+    }
+
+    .filter-btn {
+        padding: 9px 13px;
+        font-size: 11px;
+    }
+
+    .menu-item {
+        gap: 8px;
+    }
+
+    .menu-item-action {
+        gap: 9px;
+    }
+}
+
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #receipt,
+    #receipt * {
+        visibility: visible;
+    }
+
+    #receipt {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white;
+    }
+
+    .receipt-actions {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="#home" class="brand">
+        <img src="./image/logo.png"
+             alt="Hapag Lokal Logo"
+             onerror="this.style.display='none'">
+        Hapag Lokal
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+        ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#cart" class="cart-nav">
+            Cart (<span id="cartCount">0</span>)
+        </a>
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-background"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <img src="./image/logo.png"
+             class="hero-logo"
+             alt="Hapag Lokal Logo"
+             onerror="this.style.display='none'">
+
+        <p class="small-text">WELCOME TO HAPAG LOKAL</p>
+
+        <h1>
+            Hi, gutom ka na ba?
+            <br>
+            <span>O tinatamad magluto?</span>
+        </h1>
+
+        <p>
+            Lutong bahay. Lasang Pinoy.
+            <br>
+            Affordable meals made with love.
+        </p>
+
+        <a href="#menu" class="order-now">ORDER NOW</a>
+
+    </div>
+
+</section>
+
+
+<!-- MARQUEE -->
+
+<div class="marquee">
+
+    <div class="marquee-track">
+
+        <div class="marquee-content">
+            <span>♡ LUTONG BAHAY</span>
+            <span>✳ LASANG PINOY</span>
+            <span>♡ BUDGET-FRIENDLY</span>
+            <span>✳ AFFORDABLE COMFORT FOOD</span>
+            <span>♡ GOOD FOOD, GOOD MOOD</span>
+            <span>✳ MADE WITH LOVE</span>
+        </div>
+
+        <div class="marquee-content" aria-hidden="true">
+            <span>♡ LUTONG BAHAY</span>
+            <span>✳ LASANG PINOY</span>
+            <span>♡ BUDGET-FRIENDLY</span>
+            <span>✳ AFFORDABLE COMFORT FOOD</span>
+            <span>♡ GOOD FOOD, GOOD MOOD</span>
+            <span>✳ MADE WITH LOVE</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MENU -->
+
+<section class="content-section" id="menu">
+
+    <div class="section-heading">
+        <p class="eyebrow">GOOD FOOD STARTS HERE</p>
+        <h2>Our Menu</h2>
+        <p>Cravings satisfied without hurting your wallet.</p>
+    </div>
+
+    <input
+        type="search"
+        id="menuSearch"
+        class="menu-search"
+        placeholder="Search your favorite food..."
+    >
+
+    <div class="category-filters">
+
+        <button class="filter-btn active" data-category="All">All</button>
+        <button class="filter-btn" data-category="Combo Meals">Combo Meals</button>
+        <button class="filter-btn" data-category="Main Dishes">Main Dishes</button>
+        <button class="filter-btn" data-category="Rice">Rice</button>
+        <button class="filter-btn" data-category="Drinks">Drinks</button>
+        <button class="filter-btn" data-category="Desserts">Desserts</button>
+
+    </div>
+
+    <div id="menuGrid"></div>
+
+</section>
+
+
+<!-- CART -->
+
+<section class="content-section" id="cart">
+
+    <div class="section-heading">
+        <p class="eyebrow">YOUR FOOD, YOUR CHOICE</p>
+        <h2>Your Cart</h2>
+        <p>Review your order before checking out.</p>
+    </div>
+
+    <div class="cart-container">
+
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is still empty.</p>
+        </div>
+
+        <div class="cart-summary">
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal">₱0.00</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery Fee</span>
+                <span id="deliveryFee">₱0.00</span>
+            </div>
+
+            <div class="summary-row summary-total">
+                <span>Total</span>
+                <span id="cartTotal">₱0.00</span>
+            </div>
+
+            <a href="#checkout">
+                <button class="primary-button checkout-link">
+                    PROCEED TO CHECKOUT
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CHECKOUT -->
+
+<section class="content-section" id="checkout">
+
+    <div class="section-heading">
+        <p class="eyebrow">ALMOST THERE</p>
+        <h2>Checkout</h2>
+        <p>Enter your details to place your order.</p>
+    </div>
+
+    <div class="form-container">
+
+        <form id="checkoutForm">
+
+            <div class="form-group">
+                <label for="customerName">Full Name</label>
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your full name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="customerPhone">Contact Number</label>
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    placeholder="09XXXXXXXXX"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="orderType">Order Type</label>
+                <select id="orderType" required>
+                    <option value="Pickup">Pickup</option>
+                    <option value="Delivery">Delivery</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="addressField">
+                <label for="customerAddress">Delivery Address</label>
+                <textarea
+                    id="customerAddress"
+                    placeholder="Enter your complete delivery address"
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="orderNotes">Additional Notes (Optional)</label>
+                <textarea
+                    id="orderNotes"
+                    placeholder="Special instructions..."
+                ></textarea>
+            </div>
+
+            <div class="checkout-total">
+                <span>Order Total</span>
+                <span id="checkoutTotal">₱0.00</span>
+            </div>
+
+            <button type="submit" class="primary-button checkout-submit">
+                PLACE MY ORDER
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- RECEIPT -->
+
+<section class="content-section" id="receipt">
+
+    <div class="section-heading">
+        <p class="eyebrow">ORDER CONFIRMATION</p>
+        <h2>Thank You!</h2>
+        <p>Your order has been received.</p>
+    </div>
+
+    <div class="receipt-container">
+
+        <h3>Hapag Lokal</h3>
+
+        <div id="receiptContent"></div>
+
+        <div class="receipt-actions">
+
+            <button class="primary-button" id="printReceipt">
+                PRINT RECEIPT
+            </button>
+
+            <button class="primary-button" id="newOrderButton">
+                ORDER AGAIN
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="content-section" id="about">
+
+    <div class="section-heading">
+        <p class="eyebrow">OUR STORY</p>
+        <h2>About Hapag Lokal</h2>
+    </div>
+
+    <div class="about-container">
+
+        <p>
+            Welcome to Hapag Lokal, where every meal brings the comfort
+            and warmth of Filipino home cooking.
+        </p>
+
+        <p>
+            We believe that delicious food should be affordable and
+            accessible to everyone. From classic Filipino favorites
+            to refreshing drinks and sweet desserts, we serve food
+            that feels like home.
+        </p>
+
+        <p>
+            Lutong Bahay. Lasang Pinoy.
+            <br>
+            Made with love, served with warmth.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="content-section" id="contact">
+
+    <div class="section-heading">
+        <p class="eyebrow">WE'D LOVE TO HEAR FROM YOU</p>
+        <h2>Contact Us</h2>
+        <p>Questions or concerns? Get in touch with us.</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+            <h3>Location</h3>
+            <p>New Visayas, Panabo City, Davao del Norte, Near at Davao Del Norte State College</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Phone</h3>
+            <p>09260321553</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Email</h3>
+            <p>hapaglokal@gmail.com</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>Hapag Lokal</h3>
+
+    <p>Lutong Bahay. Lasang Pinoy.</p>
+
+    <p>New Visayas, Panabo City, Davao del Norte</p>
+
+    <p>Open Daily: 8:00 AM – 9:00 PM</p>
+
+    <p style="margin-top:20px;">
+        © <span id="year"></span> Hapag Lokal. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script>
+
+// ==========================================
+// MENU ITEMS
+// ==========================================
+
+const menuItems = [
+
+    // COMBO MEALS
+
+    {id:1,name:"Pork Adobo with Rice",category:"Combo Meals",price:75,bestSeller:true},
+    {id:2,name:"Chicken Adobo with Rice",category:"Combo Meals",price:70,bestSeller:true},
+    {id:3,name:"Pork Menudo with Rice",category:"Combo Meals",price:75,bestSeller:true},
+    {id:4,name:"Beef Caldereta with Rice",category:"Combo Meals",price:89},
+    {id:5,name:"Pork Sinigang with Rice",category:"Combo Meals",price:80},
+    {id:6,name:"Chicken Tinola with Rice",category:"Combo Meals",price:70},
+    {id:7,name:"Pork Sisig with Rice",category:"Combo Meals",price:75},
+    {id:8,name:"Fried Chicken with Rice",category:"Combo Meals",price:75},
+    {id:9,name:"Pork Tocino with Rice",category:"Combo Meals",price:65},
+    {id:10,name:"Longganisa with Rice",category:"Combo Meals",price:65},
+    {id:11,name:"Hotdog with Rice",category:"Combo Meals",price:50},
+    {id:12,name:"Fried Bangus with Rice",category:"Combo Meals",price:75},
+    {id:13,name:"Pork Chop with Rice",category:"Combo Meals",price:79},
+    {id:14,name:"Bicol Express with Rice",category:"Combo Meals",price:75},
+    {id:15,name:"Paksiw na Isda with Rice",category:"Combo Meals",price:65},
+
+    // MAIN DISHES
+
+    {id:16,name:"Pork Adobo",category:"Main Dishes",price:55},
+    {id:17,name:"Chicken Adobo",category:"Main Dishes",price:50},
+    {id:18,name:"Pork Menudo",category:"Main Dishes",price:55},
+    {id:19,name:"Beef Caldereta",category:"Main Dishes",price:69},
+    {id:20,name:"Pork Sinigang",category:"Main Dishes",price:60},
+    {id:21,name:"Chicken Tinola",category:"Main Dishes",price:50},
+    {id:22,name:"Pork Sisig",category:"Main Dishes",price:55},
+    {id:23,name:"Fried Chicken",category:"Main Dishes",price:55},
+    {id:24,name:"Pork Tocino",category:"Main Dishes",price:45},
+    {id:25,name:"Longganisa",category:"Main Dishes",price:45},
+    {id:26,name:"Fried Bangus",category:"Main Dishes",price:55},
+    {id:27,name:"Pork Chop",category:"Main Dishes",price:59},
+    {id:28,name:"Bicol Express",category:"Main Dishes",price:55},
+    {id:29,name:"Pinakbet",category:"Main Dishes",price:40},
+    {id:30,name:"Chopsuey",category:"Main Dishes",price:45},
+    {id:31,name:"Ginisang Monggo",category:"Main Dishes",price:35},
+    {id:32,name:"Paksiw na Isda",category:"Main Dishes",price:45},
+    {id:33,name:"Ginisang Sayote",category:"Main Dishes",price:35},
+    {id:34,name:"Tortang Talong",category:"Main Dishes",price:35},
+    {id:35,name:"Fried Egg",category:"Main Dishes",price:15},
+
+    // RICE
+
+    {id:36,name:"Steamed Rice",category:"Rice",price:12},
+    {id:37,name:"Garlic Rice",category:"Rice",price:18},
+    {id:38,name:"Fried Rice",category:"Rice",price:20},
+    {id:39,name:"Java Rice",category:"Rice",price:20},
+    {id:40,name:"Extra Rice",category:"Rice",price:12},
+
+    // DRINKS
+
+    {id:41,name:"Bottled Water",category:"Drinks",price:15},
+    {id:42,name:"Iced Tea",category:"Drinks",price:20},
+    {id:43,name:"Calamansi Juice",category:"Drinks",price:20},
+    {id:44,name:"Pineapple Juice",category:"Drinks",price:25},
+    {id:45,name:"Orange Juice",category:"Drinks",price:25},
+    {id:46,name:"Gulaman Drink",category:"Drinks",price:15},
+    {id:47,name:"Sago't Gulaman",category:"Drinks",price:20},
+    {id:48,name:"Mango Juice",category:"Drinks",price:25},
+    {id:49,name:"Soft Drinks",category:"Drinks",price:20},
+    {id:50,name:"Buko Juice",category:"Drinks",price:25},
+
+    // DESSERTS
+
+    {id:51,name:"Caramel Leche Flan",category:"Desserts",price:25,bestSeller:true},
+    {id:52,name:"Halo-Halo",category:"Desserts",price:45},
+    {id:53,name:"Buko Pandan",category:"Desserts",price:30},
+    {id:54,name:"Mais con Yelo",category:"Desserts",price:25},
+    {id:55,name:"Filipino Fruit Salad",category:"Desserts",price:30},
+    {id:56,name:"Mango Float",category:"Desserts",price:35},
+    {id:57,name:"Banana Cue",category:"Desserts",price:15},
+    {id:58,name:"Turon",category:"Desserts",price:15},
+    {id:59,name:"Camote Cue",category:"Desserts",price:15},
+    {id:60,name:"Sweet Corn Pudding",category:"Desserts",price:25},
+    {id:61,name:"Ube Halaya",category:"Desserts",price:25},
+    {id:62,name:"Ginataang Bilo-Bilo",category:"Desserts",price:30}
+
+];
+
+
+// ==========================================
+// SETTINGS
+// ==========================================
+
+const DELIVERY_FEE = 30;
+
+let cart = [];
+let selectedCategory = "All";
+
+function money(amount) {
+    return "₱" + Number(amount).toFixed(2);
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+function subtotal() {
+    return cart.reduce((sum,item) => sum + item.price * item.quantity, 0);
+}
+
+function deliveryFee() {
+    return document.getElementById("orderType").value === "Delivery"
+        ? DELIVERY_FEE : 0;
+}
+
+function total() {
+    return subtotal() + deliveryFee();
+}
+
+
+// ==========================================
+// MENU DISPLAY
+// ==========================================
+
+function renderMenu() {
+
+    const grid = document.getElementById("menuGrid");
+    const search = document.getElementById("menuSearch").value.toLowerCase().trim();
+
+    const filtered = menuItems.filter(item => {
+
+        const categoryMatch =
+            selectedCategory === "All" ||
+            item.category === selectedCategory;
+
+        const searchMatch =
+            item.name.toLowerCase().includes(search) ||
+            item.category.toLowerCase().includes(search);
+
+        return categoryMatch && searchMatch;
+    });
+
+    if (!filtered.length) {
+        grid.innerHTML = '<p class="no-results">No food found. Try another search!</p>';
+        return;
+    }
+
+    let best = [];
+    let regular = [];
+
+    if (selectedCategory === "All" && !search) {
+        best = filtered.filter(item => item.bestSeller);
+        regular = filtered.filter(item => !item.bestSeller);
+    } else {
+        regular = filtered;
+    }
+
+    function itemHTML(item) {
+
+        return `
+            <div class="menu-item">
+
+                <div class="menu-item-info">
+
+                    ${item.bestSeller ? '<span class="best-seller">★ BEST SELLER</span>' : ''}
+
+                    <h3>${escapeHTML(item.name)}</h3>
+
+                    <span class="menu-category">
+                        ${escapeHTML(item.category)}
+                    </span>
+
+                </div>
+
+                <div class="menu-item-action">
+
+                    <span class="menu-price">${money(item.price)}</span>
+
+                    <button class="add-to-cart"
+                        onclick="addToCart(${item.id})"
+                        aria-label="Add ${escapeHTML(item.name)} to cart">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+    }
+
+    let html = "";
+
+    if (best.length) {
+        html += `
+            <div class="menu-section">
+
+                <h3 class="menu-section-title">★ Customer Favorites</h3>
+
+                <p class="menu-section-subtitle">
+                    Five favorites worth trying!
+                </p>
+
+                <div class="menu-list">
+                    ${best.map(itemHTML).join("")}
+                </div>
+
+            </div>
+        `;
+    }
+
+    if (regular.length) {
+        html += `
+            <div class="menu-section">
+
+                <h3 class="menu-section-title">
+                    ${selectedCategory === "All" ? "Our Menu" : escapeHTML(selectedCategory)}
+                </h3>
+
+                <p class="menu-section-subtitle">
+                    More delicious choices for your everyday cravings.
+                </p>
+
+                <div class="menu-list">
+                    ${regular.map(itemHTML).join("")}
+                </div>
+
+            </div>
+        `;
+    }
+
+    grid.innerHTML = html;
+}
+
+
+// ==========================================
+// MENU FILTERS AND SEARCH
+// ==========================================
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        selectedCategory = this.dataset.category;
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        renderMenu();
+    });
+
+});
+
+document.getElementById("menuSearch").addEventListener("input", renderMenu);
+
+
+// ==========================================
+// CART FUNCTIONS
+// ==========================================
+
+function addToCart(id) {
+
+    const product = menuItems.find(item => item.id === id);
+    if (!product) return;
+
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+}
+
+function changeQuantity(id, amount) {
+
+    const item = cart.find(product => product.id === id);
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(product => product.id !== id);
+    }
+
+    updateCart();
+}
+
+function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+    updateCart();
+}
+
+function updateCart() {
+
+    const container = document.getElementById("cartItems");
+
+    if (!cart.length) {
+
+        container.innerHTML = `
+            <p class="empty-cart">
+                Your cart is still empty. Go get yourself something yummy!
+            </p>
+        `;
+
+    } else {
+
+        container.innerHTML = cart.map(item => `
+
+            <div class="cart-item">
+
+                <div class="cart-item-info">
+                    <h3>${escapeHTML(item.name)}</h3>
+                    <p>${money(item.price)} each</p>
+                </div>
+
+                <div class="quantity-controls">
+
+                    <button onclick="changeQuantity(${item.id},-1)">−</button>
+
+                    <span>${item.quantity}</span>
+
+                    <button onclick="changeQuantity(${item.id},1)">+</button>
+
+                </div>
+
+                <button class="remove-item"
+                    onclick="removeFromCart(${item.id})">
+                    Remove
+                </button>
+
+            </div>
+
+        `).join("");
+
+    }
+
+    document.getElementById("subtotal").textContent = money(subtotal());
+    document.getElementById("deliveryFee").textContent = money(deliveryFee());
+    document.getElementById("cartTotal").textContent = money(total());
+    document.getElementById("checkoutTotal").textContent = money(total());
+
+    document.getElementById("cartCount").textContent =
+        cart.reduce((sum,item) => sum + item.quantity, 0);
+}
+
+
+// ==========================================
+// ORDER TYPE
+// ==========================================
+
+const orderType = document.getElementById("orderType");
+
+function updateOrderType() {
+
+    const delivery = orderType.value === "Delivery";
+    const addressField = document.getElementById("addressField");
+    const address = document.getElementById("customerAddress");
+
+    addressField.style.display = delivery ? "block" : "none";
+    address.required = delivery;
+
+    updateCart();
+}
+
+orderType.addEventListener("change", updateOrderType);
+
+
+// ==========================================
+// CHECKOUT
+// ==========================================
+
+document.getElementById("checkoutForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (!cart.length) {
+        alert("Your cart is empty. Please add food first!");
+        return;
+    }
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const type = orderType.value;
+    const address = document.getElementById("customerAddress").value.trim();
+    const notes = document.getElementById("orderNotes").value.trim();
+
+    if (!name || !phone) {
+        alert("Please complete your name and contact number.");
+        return;
+    }
+
+    if (type === "Delivery" && !address) {
+        alert("Please enter your delivery address.");
+        return;
+    }
+
+    const order = {
+
+        id: "HL" + Date.now().toString().slice(-8),
+
+        name,
+        phone,
+        type,
+
+        address: type === "Delivery" ? address : "For Pickup",
+
+        notes,
+
+        items: cart.map(item => ({
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            quantity: item.quantity
+        })),
+
+        subtotal: subtotal(),
+        deliveryFee: deliveryFee(),
+        total: total(),
+
+        date: new Date().toLocaleString()
+
+    };
+
+    showReceipt(order);
+
+    cart = [];
+    updateCart();
+
+    document.getElementById("checkoutForm").reset();
+    updateOrderType();
+
+    document.getElementById("receipt").style.display = "block";
+
+    document.getElementById("receipt").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+
+// ==========================================
+// ORDER RECEIPT
+// ==========================================
+
+function showReceipt(order) {
+
+    const receipt = document.getElementById("receiptContent");
+
+    receipt.innerHTML = `
+
+        <p><strong>Order ID:</strong> ${escapeHTML(order.id)}</p>
+        <p><strong>Customer:</strong> ${escapeHTML(order.name)}</p>
+        <p><strong>Contact:</strong> ${escapeHTML(order.phone)}</p>
+        <p><strong>Order Type:</strong> ${escapeHTML(order.type)}</p>
+        <p><strong>Address:</strong> ${escapeHTML(order.address)}</p>
+        <p><strong>Date:</strong> ${escapeHTML(order.date)}</p>
+
+        <div class="receipt-items">
+
+            <h4>Order Details</h4>
+
+            ${order.items.map(item => `
+                <div class="summary-row">
+                    <span>${escapeHTML(item.name)} × ${item.quantity}</span>
+                    <span>${money(item.price * item.quantity)}</span>
+                </div>
+            `).join("")}
+
+        </div>
+
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <span>${money(order.subtotal)}</span>
+        </div>
+
+        <div class="summary-row">
+            <span>Delivery Fee</span>
+            <span>${money(order.deliveryFee)}</span>
+        </div>
+
+        <div class="summary-row receipt-total">
+            <span>Total</span>
+            <span>${money(order.total)}</span>
+        </div>
+
+        ${order.notes ? `
+            <p><strong>Notes:</strong> ${escapeHTML(order.notes)}</p>
+        ` : ""}
+
+        <p style="margin-top:20px;text-align:center;">
+            Thank you for ordering at Hapag Lokal!
+        </p>
+
+        <p style="text-align:center;font-size:11px;color:#917d6c;">
+            Lutong Bahay. Lasang Pinoy.
+        </p>
+
+    `;
+
+    document.getElementById("receipt").style.display = "block";
+}
+
+
+// ==========================================
+// PRINT RECEIPT
+// ==========================================
+
+document.getElementById("printReceipt").addEventListener("click", function() {
+    window.print();
+});
+
+
+// ==========================================
+// ORDER AGAIN
+// ==========================================
+
+document.getElementById("newOrderButton").addEventListener("click", function() {
+
+    document.getElementById("receipt").style.display = "none";
+
+    document.getElementById("menu").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+
+// ==========================================
+// MOBILE NAVIGATION
+// ==========================================
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+    navLinks.classList.toggle("show");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("show");
+    });
+});
+
+
+// ==========================================
+// FOOTER YEAR
+// ==========================================
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+
+// ==========================================
+// INITIALIZE
+// ==========================================
+
+renderMenu();
+updateCart();
+updateOrderType();
+
+</script>
+
+</body>
+</html>
+
